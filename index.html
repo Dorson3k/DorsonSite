@@ -3,245 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Moja Walentynka ❤️</title>
-
+<meta name="theme-color" content="#090d18">
+<title>VERT — Licznik wysokości</title>
 <style>
-
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family: 'Poppins', sans-serif;
-}
-
-body{
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    overflow:hidden;
-    background: linear-gradient(-45deg, #ff4e50, #fc913a, #f9d423, #ff6f91);
-    background-size: 300% 300%;
-    animation: gradientMove 12s ease infinite;
-}
-
-@keyframes gradientMove{
-    0%{background-position:0% 50%;}
-    50%{background-position:100% 50%;}
-    100%{background-position:0% 50%;}
-}
-
-.container{
-    width:95%;
-    max-width:420px;
-    padding:25px;
-    text-align:center;
-    backdrop-filter: blur(15px);
-    background: rgba(255,255,255,0.1);
-    border-radius:25px;
-    box-shadow:0 15px 40px rgba(0,0,0,0.25);
-    color:white;
-    transition:1s;
-}
-
-h1{
-    font-size:22px;
-    margin-bottom:20px;
-    font-weight:600;
-    text-shadow:0 0 15px rgba(255,255,255,0.6);
-}
-
-.photo{
-    width:100%;
-    border-radius:20px;
-    margin-bottom:25px;
-    box-shadow:0 15px 35px rgba(0,0,0,0.4);
-}
-
-.buttons{
-    display:flex;
-    justify-content:space-around;
-    align-items:center;
-}
-
-/* SERCE */
-.heart-btn{
-    position:relative;
-    width:90px;
-    height:90px;
-    border:none;
-    cursor:pointer;
-    transform: rotate(-45deg);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-weight:700;
-    font-size:18px;
-    color:white;
-    transition:0.3s;
-    backdrop-filter: blur(5px);
-}
-
-.heart-btn span{
-    transform: rotate(45deg);
-    z-index:2;
-}
-
-.heart-btn::before,
-.heart-btn::after{
-    content:"";
-    position:absolute;
-    width:90px;
-    height:90px;
-    background:inherit;
-    border-radius:50%;
-    z-index:1;
-}
-
-.heart-btn::before{
-    top:-45px;
-    left:0;
-}
-
-.heart-btn::after{
-    left:45px;
-    top:0;
-}
-
-.yes{
-    background: linear-gradient(135deg,#00c853,#69f0ae);
-    box-shadow:0 10px 25px rgba(0,255,150,0.4);
-}
-
-.no{
-    background: linear-gradient(135deg,#ff1744,#ff8a80);
-    box-shadow:0 10px 25px rgba(255,0,80,0.4);
-}
-
-.heart-btn:hover{
-    transform: rotate(-45deg) scale(1.1);
-}
-
-.pulse{
-    animation:pulse 1s infinite;
-}
-
-@keyframes pulse{
-    0%{transform: rotate(-45deg) scale(1);}
-    50%{transform: rotate(-45deg) scale(1.2);}
-    100%{transform: rotate(-45deg) scale(1);}
-}
-
-.hidden{
-    display:none;
-}
-
-.fade-out{
-    animation:fadeOut 1s forwards;
-}
-
-@keyframes fadeOut{
-    to{opacity:0; transform:scale(0.8);}
-}
-
-/* Typing effect */
-.typing{
-    font-size:22px;
-    font-weight:500;
-    white-space:nowrap;
-    overflow:hidden;
-    border-right:3px solid white;
-    width:0;
-    animation: typing 4s steps(40,end) forwards, blink 0.8s infinite;
-}
-
-@keyframes typing{
-    from{width:0}
-    to{width:100%}
-}
-
-@keyframes blink{
-    50%{border-color:transparent}
-}
-
-/* Latające serca */
-.heart{
-    position:absolute;
-    bottom:-10px;
-    color:white;
-    font-size:20px;
-    animation: floatUp linear forwards;
-}
-
-@keyframes floatUp{
-    to{
-        transform: translateY(-110vh);
-        opacity:0;
-    }
-}
-
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#090d18;--panel:#111827;--muted:#8793a8;--line:rgba(255,255,255,.09);--lime:#c7ff5e;--cyan:#62e6dc}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#1b2940 0%,#0b1120 43%,var(--bg) 78%);color:#f5f7fb;font-family:Manrope,system-ui,sans-serif;display:flex;justify-content:center;padding:34px 18px 48px;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+.wrap{width:min(100%,760px);position:relative;animation:rise .8s ease both}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:800;letter-spacing:.2em}.logo{width:34px;height:34px;border-radius:11px;background:var(--lime);color:#10170a;display:grid;place-items:center;font-size:18px;box-shadow:0 0 25px #c7ff5e55}.live{font-size:11px;color:#aab5c7;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:#68758a}.dot.on{background:var(--lime);box-shadow:0 0 12px var(--lime);animation:pulse 1.4s infinite}
+.hero{border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(24,36,55,.94),rgba(14,21,34,.96));padding:36px 28px 30px;text-align:center;box-shadow:0 24px 80px #0005;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:380px;height:240px;left:50%;top:-180px;transform:translateX(-50%);background:#c7ff5e22;filter:blur(55px);pointer-events:none}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9eabc0;font-weight:700;position:relative}
+.metric{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:17px 0 4px;position:relative}.number{font-size:clamp(72px,15vw,120px);line-height:1;font-weight:800;letter-spacing:-.075em;font-variant-numeric:tabular-nums;text-shadow:0 0 45px #c7ff5e20;transition:filter .3s}.unit{font-size:clamp(20px,4vw,27px);font-weight:700;color:var(--lime)}
+.sub{color:#9ba8bc;font-size:13px;letter-spacing:.02em}.progress{height:5px;border-radius:9px;background:#ffffff12;margin:28px auto 0;max-width:440px;overflow:hidden}.progress span{height:100%;display:block;width:0;background:linear-gradient(90deg,var(--cyan),var(--lime));border-radius:9px;transition:width .5s ease}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.stat{padding:14px 8px;border:1px solid var(--line);border-radius:16px;background:#ffffff06}.stat b{display:block;font:500 19px 'DM Mono',monospace;color:#f5f7fb}.stat small{display:block;margin-top:6px;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.btn{border:0;border-radius:15px;padding:16px 18px;font:800 13px Manrope,sans-serif;letter-spacing:.04em;cursor:pointer;transition:transform .18s,filter .18s,background .18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn:active{transform:scale(.98)}.primary{background:var(--lime);color:#11180a;box-shadow:0 8px 26px #c7ff5e20}.secondary{background:#ffffff0b;border:1px solid var(--line);color:#e7edf7}.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.panel{margin-top:16px;border:1px solid var(--line);border-radius:22px;background:rgba(17,24,39,.84);padding:22px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.panel h2{font-size:14px;margin:0;font-weight:800}.tag{font-size:10px;color:var(--lime);letter-spacing:.12em;text-transform:uppercase}
+.time-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.field label{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 7px 3px}.field input{width:100%;border:1px solid var(--line);background:#090f1c;color:white;border-radius:12px;padding:13px 10px;font:500 18px 'DM Mono',monospace;outline:none;min-width:0}.field input:focus{border-color:#c7ff5e88;box-shadow:0 0 0 3px #c7ff5e12}
+.edit-actions{display:flex;gap:10px;margin-top:12px}.edit-actions .btn{flex:1;padding:13px 10px}.add{background:#c7ff5e;color:#10170a}.subtract{background:#ffffff0b;border:1px solid var(--line);color:#e7edf7}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px;padding-top:16px;border-top:1px solid var(--line)}.settings .field input{font-size:15px;padding:11px}.hint{font-size:11px;color:#8491a6;line-height:1.55;margin:13px 2px 0}.footer{text-align:center;color:#657188;font-size:10px;letter-spacing:.16em;margin-top:22px;text-transform:uppercase}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{50%{opacity:.45;transform:scale(.8)}}
+@media(max-width:520px){body{padding:20px 12px 32px}.hero{padding:30px 16px 22px;border-radius:23px}.panel{padding:18px}.stats{gap:7px}.stat b{font-size:16px}.stat small{font-size:9px}.top{margin-bottom:18px}.settings{gap:9px}}
 </style>
 </head>
 <body>
+<main class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">↗</div><span>VERT / ALTITUDE</span></div>
+    <div class="live"><span class="dot" id="dot"></span><span id="status">ZATRZYMANY</span></div>
+  </header>
 
-<div class="container" id="mainContent">
-    <h1 id="question">Czy zostaniesz moją walentynką? ❤️</h1>
-    <img src="zdj.jpg" class="photo">
-    
-    <div class="buttons">
-        <button class="heart-btn yes" id="yesBtn">
-            <span>TAK</span>
-        </button>
-        <button class="heart-btn no" id="noBtn">
-            <span>NIE</span>
-        </button>
+  <section class="hero">
+    <div class="eyebrow">Zdobyta wysokość</div>
+    <div class="metric"><span class="number" id="meters">0,00</span><span class="unit">m</span></div>
+    <div class="sub">Wysokość pokonana na schodach</div>
+    <div class="progress"><span id="bar"></span></div>
+    <div class="stats">
+      <div class="stat"><b id="elapsed">00:00:00</b><small>Łączny czas</small></div>
+      <div class="stat"><b id="steps">0</b><small>Schodki</small></div>
+      <div class="stat"><b id="rate">6,97 m</b><small>Na minutę</small></div>
     </div>
-</div>
+    <div class="controls">
+      <button class="btn primary" id="toggle">▶ &nbsp; START</button>
+      <button class="btn secondary" id="reset">↺ &nbsp; WYZERUJ</button>
+    </div>
+  </section>
 
+  <section class="panel">
+    <div class="panel-head"><h2>Ręczna korekta czasu</h2><span class="tag">Dodaj / odejmij</span></div>
+    <div class="time-fields">
+      <div class="field"><label for="hours">Godziny</label><input id="hours" type="number" min="0" max="9999" value="0" inputmode="numeric"></div>
+      <div class="field"><label for="minutes">Minuty</label><input id="minutes" type="number" min="0" max="59" value="0" inputmode="numeric"></div>
+      <div class="field"><label for="seconds">Sekundy</label><input id="seconds" type="number" min="0" max="59" value="0" inputmode="numeric"></div>
+    </div>
+    <div class="edit-actions">
+      <button class="btn add" id="add">＋ DODAJ CZAS</button>
+      <button class="btn subtract" id="subtract">－ ODEJMIJ CZAS</button>
+    </div>
+    <div class="settings">
+      <div class="field"><label for="cadence">Schodki / minutę</label><input id="cadence" type="number" min="1" max="300" step="1" value="34"></div>
+      <div class="field"><label for="height">Wysokość stopnia (mm)</label><input id="height" type="number" min="1" max="1000" step="1" value="205"></div>
+    </div>
+    <p class="hint">Możesz korygować czas również podczas działania licznika. Wynik wysokości i liczba schodków przeliczą się automatycznie. Dane zapisują się lokalnie w tej przeglądarce.</p>
+  </section>
+  <div class="footer">KEEP CLIMBING · ONE STEP AT A TIME</div>
+</main>
 <script>
-
-const yesBtn = document.getElementById("yesBtn");
-const noBtn = document.getElementById("noBtn");
-const question = document.getElementById("question");
-const mainContent = document.getElementById("mainContent");
-
-noBtn.addEventListener("click", ()=>{
-    question.textContent = "Na pewno? 🥺";
-    noBtn.classList.add("hidden");
-    yesBtn.classList.add("pulse");
-});
-
-yesBtn.addEventListener("click", ()=>{
-    mainContent.classList.add("fade-out");
-
-    setTimeout(()=>{
-        mainContent.innerHTML = `
-            <div class="typing">
-                Kocham Cię – Twój Doruś <3
-            </div>
-        `;
-        mainContent.classList.remove("fade-out");
-    },1000);
-});
-
-/* Serduszka */
-function createHeart(){
-    const heart = document.createElement("div");
-    heart.classList.add("heart");
-    heart.innerHTML = "❤";
-    heart.style.left = Math.random()*100 + "vw";
-    heart.style.fontSize = Math.random()*25 + 15 + "px";
-    heart.style.animationDuration = (Math.random()*3 + 4) + "s";
-    document.body.appendChild(heart);
-
-    setTimeout(()=>heart.remove(),7000);
-}
-
-setInterval(createHeart,400);
-
+(() => {
+  const $ = id => document.getElementById(id);
+  const STORE = 'vert-altitude-v1';
+  let totalMs = 0, running = false, startedAt = 0, ticker = null;
+  let cadence = 34, heightMm = 205;
+  const fmt = n => new Intl.NumberFormat('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+  const intFmt = n => new Intl.NumberFormat('pl-PL',{maximumFractionDigits:0}).format(n);
+  const pad = n => String(n).padStart(2,'0');
+  function currentMs(){ return totalMs + (running ? Date.now()-startedAt : 0); }
+  function timeText(ms){
+    let s=Math.floor(Math.max(0,ms)/1000), h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
+    return `${String(h).padStart(2,'0')}:${pad(m)}:${pad(sec)}`;
+  }
+  function render(){
+    const ms=currentMs(), mins=ms/60000, steps=mins*cadence, metres=steps*heightMm/1000;
+    $('meters').textContent=fmt(metres);
+    $('elapsed').textContent=timeText(ms);
+    $('steps').textContent=intFmt(Math.floor(steps));
+    $('rate').textContent=fmt(cadence*heightMm/1000)+' m';
+    $('status').textContent=running?'W TRAKCIE':'ZATRZYMANY';
+    $('dot').classList.toggle('on',running);
+    $('toggle').textContent=running?'Ⅱ  PAUZA':'▶  START';
+    $('bar').style.width=(mins%1*100)+'%';
+    save();
+  }
+  function save(){
+    try{localStorage.setItem(STORE,JSON.stringify({totalMs:currentMs(),running,cadence,heightMm,savedAt:Date.now()}));}catch(e){}
+  }
+  function pause(){ if(running){totalMs=currentMs();running=false;clearInterval(ticker);ticker=null;render();} }
+  function start(){ if(!running){running=true;startedAt=Date.now();ticker=setInterval(render,200);render();} }
+  function readFields(){
+    const h=Math.max(0,Number($('hours').value)||0),m=Math.max(0,Number($('minutes').value)||0),s=Math.max(0,Number($('seconds').value)||0);
+    return Math.round((h*3600+m*60+s)*1000);
+  }
+  function clearFields(){ $('hours').value=0;$('minutes').value=0;$('seconds').value=0; }
+  $('toggle').addEventListener('click',()=>running?pause():start());
+  $('reset').addEventListener('click',()=>{pause();totalMs=0;clearFields();render();});
+  $('add').addEventListener('click',()=>{totalMs=Math.max(0,currentMs())+readFields();if(running)startedAt=Date.now();clearFields();render();});
+  $('subtract').addEventListener('click',()=>{totalMs=Math.max(0,currentMs()-readFields());if(running)startedAt=Date.now();clearFields();render();});
+  $('cadence').addEventListener('change',()=>{cadence=Math.max(1,Math.min(300,Number($('cadence').value)||34));$('cadence').value=cadence;render();});
+  $('height').addEventListener('change',()=>{heightMm=Math.max(1,Math.min(1000,Number($('height').value)||205));$('height').value=heightMm;render();});
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORE)||'null');
+    if(saved){totalMs=Math.max(0,Number(saved.totalMs)||0);cadence=Number(saved.cadence)||34;heightMm=Number(saved.heightMm)||205;
+      $('cadence').value=cadence;$('height').value=heightMm;
+      if(saved.running){totalMs+=Math.max(0,Date.now()-(Number(saved.savedAt)||Date.now()));}
+    }
+  }catch(e){}
+  render();
+})();
 </script>
-
 </body>
 </html>
